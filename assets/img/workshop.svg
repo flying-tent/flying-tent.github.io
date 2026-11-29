@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" width="420" height="260">
+  <g fill="none" stroke="#4a403a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- ノート -->
+    <path d="M40 160l120-44 60 70-120 46Z" fill="#fbf6ef"/>
+    <path d="M100 138l60 70" />
+    <path d="M44 166l120-44M48 172l120-44" opacity=".5"/>
+    <g opacity=".7">
+      <path d="M70 160l24-9M76 168l30-11M82 176l20-7"/>
+      <path d="M134 146l20-7M140 154l12-4M146 162l18-6"/>
+      <rect x="112" y="172" width="16" height="10" transform="rotate(-20 120 177)"/>
+    </g>
+    <!-- 鉛筆 -->
+    <path d="M60 230l90-30 6 6-90 30Z" fill="#e7c9a7"/>
+    <path d="M60 230l-10 6 16 0Z" fill="#3a3532"/>
+    <!-- ノートPC -->
+    <path d="M220 80l96-30 30 80-96 30Z" fill="#efe7dc"/>
+    <path d="M228 86l84-26 24 66-84 26Z" fill="#4a4542"/>
+    <path d="M250 160l96-30 40 22-98 34Z" fill="#e4d9cb"/>
+    <path d="M262 164l76-24M270 170l76-24M278 176l60-19" opacity=".5"/>
+    <!-- 鉢植え -->
+    <path d="M340 70h40l-4 50h-32Z" fill="#f3ece3"/>
+    <path d="M360 70c0-20-6-34-18-44M360 70c2-22 12-36 26-44M360 70c-12-8-26-10-38-6"/>
+  </g>
+  <g fill="#8aa267">
+    <ellipse cx="342" cy="24" rx="10" ry="5" transform="rotate(30 342 24)"/>
+    <ellipse cx="388" cy="24" rx="10" ry="5" transform="rotate(-30 388 24)"/>
+    <ellipse cx="322" cy="62" rx="10" ry="5" transform="rotate(10 322 62)"/>
+    <ellipse cx="372" cy="40" rx="8" ry="4" transform="rotate(-50 372 40)"/>
+  </g>
+  <path fill="#d39a6f" d="M200 20c.6 6 5 11 11 11-6 .6-11 5-11 11-.6-6-5-11-11-11 6-.6 11-5 11-11Z"/>
+  <path fill="#d39a6f" opacity=".6" d="M300 210c.4 4 3.5 7.5 7.5 7.5-4 .4-7.5 3.5-7.5 7.5-.4-4-3.5-7.5-7.5-7.5 4-.4 7.5-3.5 7.5-7.5Z"/>
+</svg>

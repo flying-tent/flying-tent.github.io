@@ -1,0 +1,37 @@
+[
+  {
+    "slug": "gakmas-ranking",
+    "title": "学マス楽曲ランキング",
+    "status": "released",
+    "category": "Web App",
+    "summary": "学園アイドルマスターの楽曲を、YouTubeの再生数でランキングにしたサイトです。",
+    "description": [
+      "学園アイドルマスターの楽曲を対象にしたランキングサイトです。",
+      "YouTubeの再生数を定期的に取得・集計し、楽曲ごとの順位や再生数の推移を表示します。"
+    ],
+    "cover": "/assets/img/works/gakmas.svg",
+    "coverAlt": "順位の違う棒グラフと音符を描いたイラスト",
+    "links": {
+      "site": "https://flying-tent.github.io/gakmas/mv.html",
+      "repository": "https://github.com/flying-tent/gakmas"
+    },
+    "tags": ["YouTube Data", "GitHub Actions", "GitHub Pages"]
+  },
+  {
+    "slug": "sotoboshi",
+    "title": "外干し判定アプリ",
+    "status": "in-development",
+    "category": "Web App",
+    "summary": "その日の天気をもとに、洗濯物を外に干せるかを判定するアプリです。",
+    "description": [
+      "天気情報をもとに、洗濯物を外干しできるかどうかを判定するアプリです。",
+      "現在開発中です。完成したらこのページで公開します。"
+    ],
+    "cover": "/assets/img/works/sotoboshi.svg",
+    "coverAlt": "青空の下、物干しに白い洗濯物が並ぶイラスト",
+    "links": {
+      "repository": "https://github.com/k-shunnosuke/sotoboshi"
+    },
+    "tags": ["Weather"]
+  }
+]
