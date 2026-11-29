@@ -9,8 +9,8 @@
       "学園アイドルマスターの楽曲を対象にしたランキングサイトです。",
       "YouTubeの再生数を定期的に取得・集計し、楽曲ごとの順位や再生数の推移を表示します。"
     ],
-    "cover": "/assets/img/works/gakmas.svg",
-    "coverAlt": "順位の違う棒グラフと音符を描いたイラスト",
+    "cover": "/assets/img/works/gakmas.webp",
+    "coverAlt": "学マス楽曲ランキングの画面。総再生回数や、累計・デイリーの楽曲ランキングが並んでいる",
     "links": {
       "site": "https://flying-tent.github.io/gakmas/mv.html"
     },

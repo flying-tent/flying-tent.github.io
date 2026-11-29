@@ -172,22 +172,22 @@ main:focus { outline: none; }
 /* ------------------------------------------------------------------
    ヒーロー */
 
+/* ヘッダーの下からイラストを始め(メニューと重ならないように)、上下を背景色になじませる */
 .hero {
   position: relative;
-  margin-top: calc(-1 * var(--header-h));
-  height: clamp(380px, 42vw, 640px);
+  height: clamp(360px, 40vw, 600px);
   overflow: hidden;
 }
 .hero__art {
   position: absolute; inset: 0;
-  -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent);
-  mask-image: linear-gradient(to bottom, #000 82%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 84%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 84%, transparent);
 }
 .hero__art::before {
   content: ""; position: absolute; z-index: 1; inset: 0 auto 0 0; width: 22%;
   background: linear-gradient(90deg, var(--ivory), rgba(247, 241, 232, 0));
 }
-.hero__art img { width: 100%; height: 100%; object-fit: cover; object-position: right 75%; }
+.hero__art img { width: 100%; height: 100%; object-fit: cover; object-position: right 62%; }
 
 .line-link {
   display: inline-flex; align-items: center; gap: 18px;
@@ -202,7 +202,11 @@ main:focus { outline: none; }
 
 @media (max-width: 880px) {
   /* スマホではイラストを画面幅の 150% で右下に寄せ、机の上の小物を大きく見せる */
-  .hero { margin-top: 0; height: 80vw; }
+  .hero { height: 80vw; }
+  .hero__art {
+    -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent);
+    mask-image: linear-gradient(to bottom, #000 80%, transparent);
+  }
   .hero__art::before { display: none; }
   .hero__art img {
     position: absolute; right: 0; bottom: 0;
@@ -398,13 +402,6 @@ main:focus { outline: none; }
 .button--ghost { background: transparent; color: var(--charcoal); }
 .button--ghost:hover { background: var(--paper); }
 
-.journal-list { display: grid; gap: 0; border-top: 1px solid var(--line); }
-.journal-list li { padding: 24px 0; border-bottom: 1px solid var(--line); }
-.journal-list time { font-size: .85rem; color: var(--muted); }
-.journal-list h2 { font-size: 1.25rem; margin: 4px 0 8px; }
-.journal-list h2 a { text-decoration: none; }
-.journal-list h2 a:hover { color: var(--accent-ink); text-decoration: underline; }
-.journal-list p { color: var(--muted); margin: 0; }
 
 /* ------------------------------------------------------------------
    フッター */

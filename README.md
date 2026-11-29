@@ -12,7 +12,7 @@ data/*.json ──(node scripts/build.mjs)──▶ _site/ ──(GitHub Actions
 ```
 
 - **HTML / CSS / JavaScript だけ**の静的サイトです。サーバーやデータベースは使いません。
-- 作品やお知らせは `data/` の JSON に書き、ビルドスクリプトが HTML を生成します。HTML を直接書き換える必要はありません。
+- 作品は `data/` の JSON に書き、ビルドスクリプトが HTML を生成します。HTML を直接書き換える必要はありません。
 - ビルドに使うのは Node.js の標準機能だけで、**npm の依存パッケージはありません**(`npm install` 不要)。
 - `main` に push すると GitHub Actions がビルド・チェックし、問題がなければ公開します。PR ではチェックだけ行います。
 
@@ -20,7 +20,6 @@ data/*.json ──(node scripts/build.mjs)──▶ _site/ ──(GitHub Actions
 data/
   site.json      サイト名、紹介文、GitHub / X のリンク
   works.json     作品と制作中のプロジェクト
-  journal.json   Journal の記事
 assets/          CSS・JS・フォント・画像(そのまま公開されます)
 static/          favicon・OGP 画像など、サイト直下に置くファイル
 scripts/
@@ -65,22 +64,6 @@ npm run serve     # http://localhost:8000 で表示(Python 3 が必要)
 | `cover` | 任意。`/assets/img/works/` に置いた画像。16:10 くらいが収まりのよい比率です |
 
 **完成したら**、`status` を `"in-development"` から `"released"` に変えるだけで Selected Works に移ります。並び順は JSON の順番です。
-
-## Journal の記事を追加する
-
-`data/journal.json` に追加すると `/journal/<slug>/` が作られ、RSS(`/feed.xml`)とフッターの RSS アイコンも自動で出ます。
-
-```json
-{
-  "slug": "hello",
-  "date": "2026-12-01",
-  "title": "記事のタイトル",
-  "summary": "一覧に出る要約。",
-  "body": ["本文の段落1", "本文の段落2"]
-}
-```
-
-本文はプレーンテキストです(HTML は書けません。安全のため、すべて文字として表示されます)。
 
 ## X のリンク
 

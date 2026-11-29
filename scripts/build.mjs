@@ -118,27 +118,6 @@ function validateWorks(list) {
   });
 }
 
-function validateJournal(list) {
-  if (!Array.isArray(list)) throw new Error("journal.json は配列にしてください");
-  const seen = new Set();
-  return list
-    .map((p, i) => {
-      const at = `journal[${i}]`;
-      const slug = slugOf(p.slug, `${at}.slug`);
-      if (seen.has(slug)) throw new Error(`${at}.slug が重複しています: ${slug}`);
-      seen.add(slug);
-      const date = str(p.date, `${at}.date`);
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(date))) throw new Error(`${at}.date は YYYY-MM-DD です`);
-      return {
-        slug, date,
-        title: str(p.title, `${at}.title`),
-        summary: str(p.summary, `${at}.summary`),
-        body: strList(p.body, `${at}.body`),
-      };
-    })
-    .sort((a, b) => b.date.localeCompare(a.date));
-}
-
 // ---------------------------------------------------------------------------
 // 部品(アイコン・ロゴ)
 
@@ -146,7 +125,6 @@ const icon = {
   arrow: raw('<svg class="icon icon-arrow" viewBox="0 0 20 12" width="20" height="12" aria-hidden="true" focusable="false"><path d="M0 6h18M13 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>'),
   github: raw('<svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>'),
   x: raw('<svg class="icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77L17.75 3Zm-1.08 16.18h1.7L7.4 4.73H5.58l11.09 14.45Z"/></svg>'),
-  rss: raw('<svg class="icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 4.5v3a12.5 12.5 0 0 1 12.5 12.5h3A15.5 15.5 0 0 0 4 4.5Zm0 6v3a6.5 6.5 0 0 1 6.5 6.5h3A9.5 9.5 0 0 0 4 10.5ZM6.25 15.5a2.25 2.25 0 1 0 0 4.5 2.25 2.25 0 0 0 0-4.5Z"/></svg>'),
   sparkle: raw('<svg class="sparkle" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.2 11.4 11.4 6.2 12 0Z"/></svg>'),
 };
 
@@ -159,7 +137,6 @@ const NAV = [
   { label: "Atelier", href: "/", key: "home" },
   { label: "Creations", href: "/works/", key: "works" },
   { label: "Workshop", href: "/#workshop", key: "workshop" },
-  { label: "Journal", href: "/journal/", key: "journal" },
   { label: "About", href: "/#about", key: "about" },
 ];
 
@@ -182,7 +159,7 @@ const CSP = [
 const extAttrs = (u) => (isExternal(u) ? raw(' rel="noopener noreferrer"') : "");
 
 function layout(ctx, { path, title, description, current, body, ogType = "website" }) {
-  const { site, hasFeed } = ctx;
+  const { site } = ctx;
   const pageTitle = title ? `${title} | ${site.name}` : `${site.name}(${site.nameJa})`;
   const canonical = new URL(path, site.url).href;
   const desc = description || site.description;
@@ -217,7 +194,6 @@ function layout(ctx, { path, title, description, current, body, ogType = "websit
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/jost-latin.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css">
-${hasFeed ? html`<link rel="alternate" type="application/atom+xml" title="${site.name} Journal" href="/feed.xml">` : ""}
 <script src="/assets/js/menu.js"></script>
 </head>
 <body>
@@ -245,7 +221,6 @@ ${body}
     <ul class="site-footer__links" aria-label="外部リンク">
       ${gh ? html`<li><a href="${gh}"${extAttrs(gh)} aria-label="GitHub">${icon.github}</a></li>` : ""}
       ${xUrl ? html`<li><a href="${xUrl}"${extAttrs(xUrl)} aria-label="X(${site.nameJa})">${icon.x}</a></li>` : ""}
-      ${hasFeed ? html`<li><a href="/feed.xml" aria-label="Journal の RSS フィード">${icon.rss}</a></li>` : ""}
     </ul>
   </div>
 </footer>
@@ -380,42 +355,6 @@ function workPage(ctx, w) {
   return layout(ctx, { path: `/works/${w.slug}/`, title: w.title, description: `${w.summary}(${site.name})`, current: "works", body, ogType: "article" });
 }
 
-const fmtDate = (d) => {
-  const [y, m, day] = d.split("-").map(Number);
-  return `${y}年${m}月${day}日`;
-};
-
-function journalPage(ctx) {
-  const { journal } = ctx;
-  const body = html`
-<div class="page-intro">
-  <h1 class="page-title">Journal</h1>
-  <p>制作の記録や、作りながら考えたことを書いていきます。</p>
-</div>
-<section class="section" aria-label="記事一覧">
-  ${journal.length
-    ? html`<ul class="journal-list">${journal.map((p) => html`<li><time datetime="${p.date}">${fmtDate(p.date)}</time><h2><a href="/journal/${p.slug}/">${p.title}</a></h2><p>${p.summary}</p></li>`)}</ul>`
-    : html`<p class="empty">最初の記事を準備しています。公開したらここに並びます。</p>`}
-</section>
-`;
-  return layout(ctx, { path: "/journal/", title: "Journal", description: "Flying Tent Atelier の制作記録です。", current: "journal", body });
-}
-
-function postPage(ctx, p) {
-  const body = html`
-<article class="detail">
-  <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="/journal/">Journal</a></li><li aria-current="page">${p.title}</li></ol></nav>
-  <header class="detail__head">
-    <p class="detail__meta"><time datetime="${p.date}">${fmtDate(p.date)}</time></p>
-    <h1 class="detail__title">${p.title}</h1>
-  </header>
-  <div class="detail__body">${p.body.map((t) => html`<p>${t}</p>`)}</div>
-  <p class="detail__back"><a class="text-link" href="/journal/">Journal へ戻る</a></p>
-</article>
-`;
-  return layout(ctx, { path: `/journal/${p.slug}/`, title: p.title, description: p.summary, current: "journal", body, ogType: "article" });
-}
-
 function notFoundPage(ctx) {
   const body = html`
 <div class="page-intro page-intro--center">
@@ -428,36 +367,13 @@ function notFoundPage(ctx) {
 }
 
 // ---------------------------------------------------------------------------
-// sitemap / robots / feed
+// sitemap / robots
 
 const xmlEsc = (v) => String(v).replace(/[&<>"']/g, (c) => ESC[c]);
 
 function sitemap(site, paths) {
   const urls = paths.map((p) => `  <url><loc>${xmlEsc(new URL(p, site.url).href)}</loc></url>`).join("\n");
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
-}
-
-function atomFeed(site, posts) {
-  const base = site.url.replace(/\/$/, "");
-  const updated = posts.length ? `${posts[0].date}T00:00:00+09:00` : new Date().toISOString();
-  const entries = posts.map((p) => `  <entry>
-    <title>${xmlEsc(p.title)}</title>
-    <link href="${xmlEsc(`${base}/journal/${p.slug}/`)}"/>
-    <id>${xmlEsc(`${base}/journal/${p.slug}/`)}</id>
-    <updated>${p.date}T00:00:00+09:00</updated>
-    <summary>${xmlEsc(p.summary)}</summary>
-  </entry>`).join("\n");
-  return `<?xml version="1.0" encoding="utf-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom">
-  <title>${xmlEsc(site.name)} Journal</title>
-  <link href="${xmlEsc(`${base}/journal/`)}"/>
-  <link rel="self" href="${xmlEsc(`${base}/feed.xml`)}"/>
-  <id>${xmlEsc(`${base}/journal/`)}</id>
-  <updated>${updated}</updated>
-  <author><name>${xmlEsc(site.name)}</name></author>
-${entries}
-</feed>
-`;
 }
 
 // ---------------------------------------------------------------------------
@@ -472,8 +388,7 @@ async function write(rel, content) {
 async function main() {
   const site = validateSite(await readJson("site.json"));
   const works = validateWorks(await readJson("works.json"));
-  const journal = validateJournal(await readJson("journal.json"));
-  const ctx = { site, works, journal, hasFeed: journal.length > 0 };
+  const ctx = { site, works };
 
   await rm(OUT, { recursive: true, force: true });
   await mkdir(OUT, { recursive: true });
@@ -487,13 +402,10 @@ async function main() {
   await page("/", homePage(ctx));
   await page("/works/", worksPage(ctx));
   for (const w of works) await page(`/works/${w.slug}/`, workPage(ctx, w));
-  await page("/journal/", journalPage(ctx));
-  for (const p of journal) await page(`/journal/${p.slug}/`, postPage(ctx, p));
 
   await write("404.html", notFoundPage(ctx));
   await write("sitemap.xml", sitemap(site, pages));
   await write("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${new URL("/sitemap.xml", site.url).href}\n`);
-  if (ctx.hasFeed) await write("feed.xml", atomFeed(site, journal));
   // GitHub Pages で Jekyll の処理を通さない
   await write(".nojekyll", "");
 
