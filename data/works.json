@@ -12,10 +12,13 @@
     "cover": "/assets/img/works/gakmas.svg",
     "coverAlt": "順位の違う棒グラフと音符を描いたイラスト",
     "links": {
-      "site": "https://flying-tent.github.io/gakmas/mv.html",
-      "repository": "https://github.com/flying-tent/gakmas"
+      "site": "https://flying-tent.github.io/gakmas/mv.html"
     },
-    "tags": ["YouTube Data", "GitHub Actions", "GitHub Pages"]
+    "tags": [
+      "YouTube Data",
+      "GitHub Actions",
+      "GitHub Pages"
+    ]
   },
   {
     "slug": "sotoboshi",
@@ -29,9 +32,9 @@
     ],
     "cover": "/assets/img/works/sotoboshi.svg",
     "coverAlt": "青空の下、物干しに白い洗濯物が並ぶイラスト",
-    "links": {
-      "repository": "https://github.com/k-shunnosuke/sotoboshi"
-    },
-    "tags": ["Weather"]
+    "links": {},
+    "tags": [
+      "Weather"
+    ]
   }
 ]

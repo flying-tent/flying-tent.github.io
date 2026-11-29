@@ -379,10 +379,7 @@ function workPage(ctx, w) {
   <div class="detail__body">
     ${w.description.map((p) => html`<p>${p}</p>`)}
     ${w.tags.length ? html`<ul class="tags" aria-label="使っている技術・キーワード">${w.tags.map((t) => html`<li>${t}</li>`)}</ul>` : ""}
-    <ul class="detail__links">
-      ${w.links.site ? html`<li><a class="button" href="${w.links.site}"${extAttrs(w.links.site)}>サイトを開く</a></li>` : ""}
-      ${w.links.repository ? html`<li><a class="button button--ghost" href="${w.links.repository}"${extAttrs(w.links.repository)}>${icon.github}GitHub でソースを見る</a></li>` : ""}
-    </ul>
+    ${w.links.site ? html`<p class="detail__links"><a class="button" href="${w.links.site}"${extAttrs(w.links.site)}>サイトを開く</a></p>` : ""}
   </div>
   <p class="detail__back"><a class="text-link" href="/works/">作品一覧へ戻る</a></p>
 </article>

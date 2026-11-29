@@ -51,8 +51,7 @@ npm run serve     # http://localhost:8000 で表示(Python 3 が必要)
   "cover": "/assets/img/works/my-app.svg",
   "coverAlt": "画像の内容を説明する文",
   "links": {
-    "site": "https://flying-tent.github.io/my-app/",
-    "repository": "https://github.com/flying-tent/my-app"
+    "site": "https://flying-tent.github.io/my-app/"
   },
   "tags": ["キーワード"]
 }
@@ -62,7 +61,7 @@ npm run serve     # http://localhost:8000 で表示(Python 3 が必要)
 | --- | --- |
 | `slug` | 詳細ページの URL(`/works/<slug>/`)。半角英小文字・数字・ハイフン |
 | `status` | `released` … Selected Works に表示 / `in-development` … In the Workshop に表示 / `paused` … Workshop に「Paused」で表示 |
-| `links` | `site`(作品のサイト)、`repository`(ソース)。どちらも任意。**https の URL かサイト内パスのみ** |
+| `links` | `site`(作品のサイト)。任意。**https の URL かサイト内パスのみ** |
 | `cover` | 任意。`/assets/img/works/` に置いた画像。16:10 くらいが収まりのよい比率です |
 
 **完成したら**、`status` を `"in-development"` から `"released"` に変えるだけで Selected Works に移ります。並び順は JSON の順番です。
