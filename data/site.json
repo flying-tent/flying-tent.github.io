@@ -3,13 +3,10 @@
   "nameJa": "てんとのアトリエ",
   "url": "https://flying-tent.github.io",
   "lang": "ja",
-  "tagline": "Curiosity into Creation.",
-  "taglineJa": "好奇心から、ものづくり。",
-  "description": "Flying Tent Atelier(てんとのアトリエ)は、個人開発のWebサービスや技術実験、制作物を紹介する小さなアトリエです。好奇心から、ものづくり。",
+  "description": "Flying Tent Atelier(てんとのアトリエ)は、個人開発のWebサービスや技術実験、制作物を紹介する小さなアトリエです。",
   "about": "このアトリエは、好きなことを作り、届けるための場所です。技術やジャンルにとらわれず、日々の小さなひらめきをカタチにしていきます。",
-  "footerNote": "Crafted with curiosity.",
   "links": {
     "github": "https://github.com/flying-tent",
-    "x": null
+    "x": "https://x.com/flying_tent_atl"
   }
 }

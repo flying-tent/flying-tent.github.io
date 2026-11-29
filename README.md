@@ -1,6 +1,6 @@
 # Flying Tent Atelier
 
-てんとのアトリエ — *Curiosity into Creation.* 好奇心から、ものづくり。
+てんとのアトリエ
 
 GitHub Organization [flying-tent](https://github.com/flying-tent) の公式サイトです。
 https://flying-tent.github.io/ で公開しています。
@@ -82,9 +82,9 @@ npm run serve     # http://localhost:8000 で表示(Python 3 が必要)
 
 本文はプレーンテキストです(HTML は書けません。安全のため、すべて文字として表示されます)。
 
-## X のリンクを表示する
+## X のリンク
 
-`data/site.json` の `links.x` に X のプロフィール URL(`https://x.com/...`)を入れると、フッターにアイコンが出ます。`null` の間は表示しません。
+`data/site.json` の `links.x` に X のプロフィール URL を入れると、フッターにアイコンが出ます。`null` にすると表示しません。
 
 ## 公開の設定(最初に1回)
 

@@ -183,7 +183,7 @@ const extAttrs = (u) => (isExternal(u) ? raw(' rel="noopener noreferrer"') : "")
 
 function layout(ctx, { path, title, description, current, body, ogType = "website" }) {
   const { site, hasFeed } = ctx;
-  const pageTitle = title ? `${title} | ${site.name}` : `${site.name} — ${site.tagline}`;
+  const pageTitle = title ? `${title} | ${site.name}` : `${site.name}(${site.nameJa})`;
   const canonical = new URL(path, site.url).href;
   const desc = description || site.description;
   const ogImage = new URL("/og-image.png", site.url).href;
@@ -209,7 +209,7 @@ function layout(ctx, { path, title, description, current, body, ogType = "websit
 <meta property="og:image" content="${ogImage}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${site.name} のロゴと「${site.tagline}」の文字">
+<meta property="og:image:alt" content="${site.name} のロゴと「${site.name}」「${site.nameJa}」の文字">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -242,7 +242,6 @@ ${body}
 <footer class="site-footer">
   <div class="site-footer__inner">
     <a class="logo logo--small" href="/" aria-label="${site.name} ホーム">${logoMark}<span class="logo-type">Flying Tent Atelier</span></a>
-    <p class="site-footer__note">${site.footerNote}</p>
     <ul class="site-footer__links" aria-label="外部リンク">
       ${gh ? html`<li><a href="${gh}"${extAttrs(gh)} aria-label="GitHub">${icon.github}</a></li>` : ""}
       ${xUrl ? html`<li><a href="${xUrl}"${extAttrs(xUrl)} aria-label="X(${site.nameJa})">${icon.x}</a></li>` : ""}
@@ -307,8 +306,8 @@ function homePage(ctx) {
     <img src="/assets/img/hero.svg" alt="" width="960" height="600" fetchpriority="high">
   </div>
   <div class="hero__text">
-    <h1 class="hero__title" id="hero-title"><span class="hero__line">Curiosity into</span> <span class="hero__line hero__line--accent">Creation.</span></h1>
-    <p class="hero__ja">${site.taglineJa}</p>
+    <h1 class="hero__title" id="hero-title"><span class="hero__line">Flying Tent</span> <span class="hero__line hero__line--accent">Atelier</span></h1>
+    <p class="hero__ja">${site.nameJa}</p>
     <p class="hero__cta"><a class="line-link" href="#works-title">Explore our creations${icon.arrow}</a></p>
   </div>
 </section>
