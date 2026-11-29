@@ -1,0 +1,21 @@
+# GitHub Actions のバージョンを自動で更新する設定
+# 新しい版が出ると、SHA と「# vX.Y.Z」のコメントを書き換えるプルリクを Dependabot が作ります
+# (npm の依存パッケージは無いので、npm の設定は入れていません。追加したときは updates に足してください)
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Tokyo"
+    # 新しい版はすぐには取り込まず7日待つ(乗っ取られた版を掴まないため)
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+    commit-message:
+      prefix: "chore(actions)"

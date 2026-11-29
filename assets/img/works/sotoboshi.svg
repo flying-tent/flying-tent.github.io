@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7fa9d3"/>
+      <stop offset="1" stop-color="#cfe0ee"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#sky)"/>
+  <circle cx="540" cy="70" r="34" fill="#fff3d1"/>
+  <circle cx="540" cy="70" r="54" fill="#fff3d1" opacity=".3"/>
+  <g fill="#fff" opacity=".85">
+    <ellipse cx="150" cy="70" rx="60" ry="14"/><ellipse cx="180" cy="58" rx="34" ry="16"/>
+  </g>
+  <!-- 建物 -->
+  <g fill="#9aa6b2">
+    <rect x="0" y="250" width="120" height="150"/><rect x="430" y="230" width="90" height="170"/><rect x="520" y="270" width="120" height="130"/>
+  </g>
+  <g fill="#b8c2cc">
+    <rect x="90" y="280" width="110" height="120"/><rect x="360" y="270" width="90" height="130"/>
+  </g>
+  <g fill="#7f8c99" opacity=".7">
+    <rect x="16" y="270" width="14" height="10"/><rect x="46" y="270" width="14" height="10"/><rect x="76" y="270" width="14" height="10"/>
+    <rect x="16" y="300" width="14" height="10"/><rect x="46" y="300" width="14" height="10"/><rect x="76" y="300" width="14" height="10"/>
+    <rect x="446" y="250" width="12" height="10"/><rect x="474" y="250" width="12" height="10"/><rect x="446" y="280" width="12" height="10"/><rect x="474" y="280" width="12" height="10"/>
+  </g>
+  <!-- ベランダの手すり -->
+  <rect x="0" y="352" width="640" height="48" fill="#e8e2d8"/>
+  <path d="M0 352h640" stroke="#b9b1a5" stroke-width="3"/>
+  <!-- 物干し -->
+  <path d="M60 110v250M580 110v250" stroke="#8b8580" stroke-width="6"/>
+  <path d="M60 122Q320 160 580 122" stroke="#5f5a56" stroke-width="2" fill="none"/>
+  <g fill="#fbfaf7" stroke="#d7d2ca" stroke-width="1.5">
+    <path d="M150 136l70 7v120l-70-4Z"/>
+    <path d="M250 145l72 4v134l-72-2Z"/>
+    <path d="M352 149l72-3v118l-72 3Z"/>
+    <path d="M454 144l64-8v96l-64 6Z"/>
+  </g>
+  <g fill="#e6e1da"><path d="M206 142l14 1v120l-14-1Z"/><path d="M308 148l14 1v134l-14-1Z"/></g>
+  <g fill="#c47a55"><rect x="160" y="132" width="5" height="12"/><rect x="208" y="136" width="5" height="12"/><rect x="262" y="141" width="5" height="12"/><rect x="310" y="143" width="5" height="12"/><rect x="364" y="143" width="5" height="12"/><rect x="412" y="141" width="5" height="12"/><rect x="464" y="136" width="5" height="12"/><rect x="506" y="132" width="5" height="12"/></g>
+</svg>
