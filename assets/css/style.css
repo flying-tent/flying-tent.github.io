@@ -175,42 +175,19 @@ main:focus { outline: none; }
 .hero {
   position: relative;
   margin-top: calc(-1 * var(--header-h));
-  min-height: clamp(520px, 44vw, 640px);
-  display: flex; align-items: center;
+  height: clamp(380px, 42vw, 640px);
   overflow: hidden;
 }
 .hero__art {
-  position: absolute; inset: 0 0 0 auto; width: 64%;
-  -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent);
-  mask-image: linear-gradient(to bottom, #000 78%, transparent);
+  position: absolute; inset: 0;
+  -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent);
+  mask-image: linear-gradient(to bottom, #000 82%, transparent);
 }
 .hero__art::before {
-  content: ""; position: absolute; z-index: 1; inset: 0 auto 0 0; width: 30%;
+  content: ""; position: absolute; z-index: 1; inset: 0 auto 0 0; width: 22%;
   background: linear-gradient(90deg, var(--ivory), rgba(247, 241, 232, 0));
 }
-.hero__art img { width: 100%; height: 100%; object-fit: cover; object-position: right center; }
-.hero__text {
-  position: relative;
-  width: 100%;
-  max-width: calc(var(--wrap) + var(--gutter) * 2);
-  margin: 0 auto;
-  padding: calc(var(--header-h) + 24px) var(--gutter) 64px calc(var(--gutter) + clamp(0px, 4vw, 64px));
-}
-.hero__title {
-  font-weight: 300;
-  font-size: clamp(3.2rem, 7.4vw, 6.4rem);
-  line-height: 1.02;
-  letter-spacing: -.01em;
-  margin-bottom: .45em;
-}
-.hero__line { display: block; }
-.hero__line--accent { color: var(--accent); }
-.hero__ja {
-  font-size: clamp(1.15rem, 1.9vw, 1.5rem);
-  letter-spacing: .32em;
-  margin-bottom: 2.2em;
-}
-.hero__cta { margin: 0; }
+.hero__art img { width: 100%; height: 100%; object-fit: cover; object-position: right 75%; }
 
 .line-link {
   display: inline-flex; align-items: center; gap: 18px;
@@ -224,20 +201,15 @@ main:focus { outline: none; }
 .line-link:hover .icon-arrow { transform: translateX(4px); }
 
 @media (max-width: 880px) {
-  /* スマホでは文字をイラストの上(壁の空いている部分)に重ねる。
-     イラストは画面幅の 150% で右下に寄せ、机の上の小物が文字の下に来るようにする */
-  .hero { margin-top: 0; min-height: calc(93.75vw + 210px); align-items: flex-start; }
-  .hero__art { width: 100%; }
+  /* スマホではイラストを画面幅の 150% で右下に寄せ、机の上の小物を大きく見せる */
+  .hero { margin-top: 0; height: 80vw; }
   .hero__art::before { display: none; }
   .hero__art img {
     position: absolute; right: 0; bottom: 0;
     width: 150vw; max-width: none; height: auto; object-fit: initial;
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 35%);
-    mask-image: linear-gradient(to bottom, transparent, #000 35%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 25%);
+    mask-image: linear-gradient(to bottom, transparent, #000 25%);
   }
-  .hero__text { padding: 20px var(--gutter) 24px; }
-  .hero__title { font-size: clamp(2.6rem, 12vw, 3.6rem); margin-bottom: .35em; }
-  .hero__ja { letter-spacing: .2em; margin-bottom: 1.4em; }
 }
 
 /* ------------------------------------------------------------------
@@ -351,7 +323,7 @@ main:focus { outline: none; }
 .panel--about { flex-direction: column; }
 .panel__art--tent { width: 150px; align-self: flex-end; margin-top: -28px; }
 
-.workshop-list { margin-top: 18px; display: grid; gap: 14px; }
+.workshop-list { margin-top: 22px; display: grid; gap: 14px; }
 .workshop-item {
   display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; align-items: start;
   padding: 14px; background: rgba(252, 249, 244, .75);

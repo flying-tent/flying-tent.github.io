@@ -302,13 +302,9 @@ function homePage(ctx) {
 
   const body = html`
 <section class="hero" aria-labelledby="hero-title">
+  <h1 class="visually-hidden" id="hero-title">${site.name}(${site.nameJa})</h1>
   <div class="hero__art">
     <img src="/assets/img/hero.svg" alt="" width="960" height="600" fetchpriority="high">
-  </div>
-  <div class="hero__text">
-    <h1 class="hero__title" id="hero-title"><span class="hero__line">Flying Tent</span> <span class="hero__line hero__line--accent">Atelier</span></h1>
-    <p class="hero__ja">${site.nameJa}</p>
-    <p class="hero__cta"><a class="line-link" href="#works-title">Explore our creations${icon.arrow}</a></p>
   </div>
 </section>
 
@@ -322,9 +318,7 @@ function homePage(ctx) {
 <div class="section panels">
   <section class="panel panel--workshop" id="workshop" aria-labelledby="workshop-title">
     <div class="panel__text">
-      <p class="panel__kicker"><span class="section-label">In the Workshop</span><span class="status status--in-development"><span class="status__dot" aria-hidden="true"></span>Now in Progress</span></p>
-      <h2 class="panel__title" id="workshop-title">新しいアイデアを、カタチに。</h2>
-      <p>今、こんなものを作っています。ちょっとだけお見せします。</p>
+      <div class="panel__kicker"><h2 class="section-label" id="workshop-title">In the Workshop</h2><span class="status status--in-development"><span class="status__dot" aria-hidden="true"></span>Now in Progress</span></div>
       ${workshop.length ? html`<ul class="workshop-list">${workshop.map(workshopItem)}</ul>` : html`<p class="empty">いま制作中のものはありません。</p>`}
     </div>
     <img class="panel__art" src="/assets/img/workshop.svg" alt="" width="420" height="260" loading="lazy">
