@@ -279,7 +279,7 @@ function homePage(ctx) {
 <section class="hero" aria-labelledby="hero-title">
   <h1 class="visually-hidden" id="hero-title">${site.name}(${site.nameJa})</h1>
   <div class="hero__art">
-    <img src="/assets/img/hero.svg" alt="" width="960" height="600" fetchpriority="high">
+    <img src="/assets/img/hero.png" alt="" width="1672" height="941" fetchpriority="high">
   </div>
 </section>
 
