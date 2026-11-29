@@ -224,15 +224,20 @@ main:focus { outline: none; }
 .line-link:hover .icon-arrow { transform: translateX(4px); }
 
 @media (max-width: 880px) {
+  /* スマホでは文字をイラストの上(壁の空いている部分)に重ねる。
+     イラストは画面幅の 150% で右下に寄せ、机の上の小物が文字の下に来るようにする */
+  .hero { margin-top: 0; min-height: calc(93.75vw + 210px); align-items: flex-start; }
+  .hero__art { width: 100%; }
   .hero__art::before { display: none; }
-  .hero { flex-direction: column; align-items: stretch; margin-top: 0; min-height: 0; }
-  .hero__text { order: 1; padding: 28px var(--gutter) 32px; }
-  .hero__art {
-    position: relative; order: 2; inset: auto; width: 100%;
-    aspect-ratio: 16 / 10;
+  .hero__art img {
+    position: absolute; right: 0; bottom: 0;
+    width: 150vw; max-width: none; height: auto; object-fit: initial;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 35%);
+    mask-image: linear-gradient(to bottom, transparent, #000 35%);
   }
-  .hero__art img { object-position: 70% center; }
-  .hero__ja { letter-spacing: .2em; }
+  .hero__text { padding: 20px var(--gutter) 24px; }
+  .hero__title { font-size: clamp(2.6rem, 12vw, 3.6rem); margin-bottom: .35em; }
+  .hero__ja { letter-spacing: .2em; margin-bottom: 1.4em; }
 }
 
 /* ------------------------------------------------------------------
