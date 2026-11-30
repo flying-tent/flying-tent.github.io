@@ -59,7 +59,7 @@ npm run serve     # http://localhost:8000 で表示(Python 3 が必要)
 | 項目 | 内容 |
 | --- | --- |
 | `slug` | 詳細ページの URL(`/works/<slug>/`)。半角英小文字・数字・ハイフン |
-| `status` | `released` … Selected Works に表示 / `in-development` … In the Workshop に表示 / `paused` … Workshop に「Paused」で表示 |
+| `status` | `released` … Selected Works に表示 / `in-development` … Work in Progress に表示 / `paused` … Workshop に「Paused」で表示 |
 | `links` | `site`(作品のサイト)。任意。**https の URL かサイト内パスのみ** |
 | `cover` | 任意。`/assets/img/works/` に置いた画像。16:10 くらいが収まりのよい比率です |
 

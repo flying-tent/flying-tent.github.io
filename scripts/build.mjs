@@ -253,12 +253,12 @@ function workCard(w) {
 </article>`;
 }
 
-function workshopItem(w) {
+function workshopItem(w, { status = true } = {}) {
   return html`<li class="workshop-item">
   ${cover(w, "workshop-item__cover")}
   <div>
     <h3 class="workshop-item__title"><a href="/works/${w.slug}/">${w.title}</a></h3>
-    ${statusChip(w)}
+    ${status ? statusChip(w) : ""}
     <p class="workshop-item__summary">${w.summary}</p>
   </div>
 </li>`;
@@ -293,8 +293,8 @@ function homePage(ctx) {
 <div class="section panels">
   <section class="panel panel--workshop" id="workshop" aria-labelledby="workshop-title">
     <div class="panel__text">
-      <div class="panel__kicker"><h2 class="section-label" id="workshop-title">In the Workshop</h2><span class="status status--in-development"><span class="status__dot" aria-hidden="true"></span>Now in Progress</span></div>
-      ${workshop.length ? html`<ul class="workshop-list">${workshop.map(workshopItem)}</ul>` : html`<p class="empty">いま制作中のものはありません。</p>`}
+      <div class="panel__kicker"><h2 class="section-label" id="workshop-title">Work in Progress</h2></div>
+      ${workshop.length ? html`<ul class="workshop-list">${workshop.map((w) => workshopItem(w, { status: false }))}</ul>` : html`<p class="empty">いま制作中のものはありません。</p>`}
     </div>
     <img class="panel__art" src="/assets/img/workshop.svg" alt="" width="420" height="260" loading="lazy">
   </section>
