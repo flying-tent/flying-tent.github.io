@@ -419,10 +419,17 @@ main:focus { outline: none; }
   width: 44px; height: 44px; color: var(--brown); border-radius: 50%;
 }
 .site-footer__links a:hover { background: var(--panel); color: var(--charcoal); }
+.site-footer__legal {
+  flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 4px 20px;
+  margin: 0; padding: 0; list-style: none; font-size: 0.8125rem;
+}
+.site-footer__legal a { color: var(--brown); text-underline-offset: 3px; }
+.site-footer__legal a:hover { color: var(--charcoal); }
 
 @media (max-width: 640px) {
   .site-footer__inner { flex-direction: column; text-align: center; }
   .site-footer__links { justify-content: center; }
+  .site-footer__legal { justify-content: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {
