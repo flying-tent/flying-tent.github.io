@@ -7,6 +7,8 @@
   "about": "このアトリエは、好きなことを作り、届けるための場所です。技術やジャンルにとらわれず、日々の小さなひらめきをカタチにしていきます。",
   "links": {
     "github": "https://github.com/flying-tent",
-    "x": "https://x.com/flying_tent_atl"
+    "x": "https://x.com/flying_tent_atl",
+    "privacy": "https://flying-tent.github.io/gakmas/privacy.html",
+    "terms": "https://flying-tent.github.io/gakmas/terms.html"
   }
 }

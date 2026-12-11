@@ -69,6 +69,10 @@ npm run serve     # http://localhost:8000 で表示(Python 3 が必要)
 
 `data/site.json` の `links.x` に X のプロフィール URL を入れると、フッターにアイコンが出ます。`null` にすると表示しません。
 
+## プライバシーポリシー・利用規約のリンク
+
+`data/site.json` の `links.privacy`・`links.terms` に URL を入れると、フッターに「Privacy Policy」「Terms of Use」のリンクが出ます(`null` か項目なしで非表示)。今は学マスツール(YouTube API Services を使う作品)のページを指しています。YouTube API Services の審査で、サイトから見つけられることが求められているので消さないでください。
+
 ## 公開の設定(最初に1回)
 
 1. リポジトリの **Settings → Pages → Build and deployment → Source** を **GitHub Actions** にする

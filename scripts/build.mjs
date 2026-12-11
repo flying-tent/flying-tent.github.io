@@ -166,6 +166,10 @@ function layout(ctx, { path, title, description, current, body, ogType = "websit
   const ogImage = new URL("/og-image.png", site.url).href;
   const gh = site.links.github;
   const xUrl = site.links.x;
+  const legal = [
+    site.links.privacy && { label: "Privacy Policy", href: site.links.privacy },
+    site.links.terms && { label: "Terms of Use", href: site.links.terms },
+  ].filter(Boolean);
 
   return html`<!doctype html>
 <html lang="${site.lang || "ja"}">
@@ -222,6 +226,7 @@ ${body}
       ${gh ? html`<li><a href="${gh}"${extAttrs(gh)} aria-label="GitHub">${icon.github}</a></li>` : ""}
       ${xUrl ? html`<li><a href="${xUrl}"${extAttrs(xUrl)} aria-label="X(${site.nameJa})">${icon.x}</a></li>` : ""}
     </ul>
+    ${legal.length ? html`<ul class="site-footer__legal" aria-label="ポリシー">${legal.map((l) => html`<li><a href="${l.href}"${extAttrs(l.href)}>${l.label}</a></li>`)}</ul>` : ""}
   </div>
 </footer>
 </body>
